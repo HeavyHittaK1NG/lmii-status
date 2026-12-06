@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>LMAI Status</title>
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#111827;--line:#263247;--muted:#91a0b8;--text:#eef3ff;--red:#ff425f;--blue:#59a5ff;--green:#35d49a;--amber:#ffc46b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#1b2c4b 0,transparent 48%),var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+main{max-width:720px;margin:0 auto;padding:22px 0 36px}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 22px}.brand{font-weight:800;letter-spacing:.22em;font-size:14px}.brand span{color:var(--red)}.sub{color:var(--muted);font-size:12px;letter-spacing:.12em;margin-top:6px}.pill{border:1px solid #275a4b;color:var(--green);border-radius:99px;padding:7px 11px;font-size:11px;letter-spacing:.12em;font-weight:700}
+h1{font-size:30px;letter-spacing:-.04em;margin:0 0 7px}.lead{color:var(--muted);margin:0 0 20px;font-size:14px;line-height:1.5}
+.card{background:linear-gradient(145deg,rgba(21,31,49,.96),rgba(13,19,31,.96));border:1px solid var(--line);border-radius:20px;padding:17px;margin:12px 0;box-shadow:0 14px 40px #0003}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.label{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.state{font-size:13px;font-weight:700;color:var(--amber)}.state.ok{color:var(--green)}.state.bad{color:#ff7384}
+.endpoint{background:#080d16;border:1px solid #29374d;border-radius:12px;padding:13px;font:12px ui-monospace,SFMono-Regular,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#b9d7ff;min-height:54px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}a.btn,button.btn{appearance:none;border:1px solid #35445c;background:#182438;color:var(--text);border-radius:12px;padding:11px 13px;text-decoration:none;font-weight:650;font-size:13px;cursor:pointer}a.primary,button.primary{background:linear-gradient(100deg,#b91f42,#315fa9);border:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#0d1523;border:1px solid #263247;border-radius:14px;padding:14px;min-height:90px}.tile b{display:block;font-size:14px;margin-bottom:6px}.tile small{display:block;color:var(--muted);line-height:1.4}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:7px}
+.note{color:var(--muted);font-size:12px;line-height:1.5}.foot{text-align:center;color:#72819a;font-size:11px;padding:20px 0}
+iframe{width:100%;height:72px;border:1px solid #29374d;border-radius:12px;background:#080d16}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div><div class="brand">LMA<span>I</span> <span style="color:#eef3ff">/ STATUS</span></div><div class="sub">LMA LABS · CLOUD MONITOR</div></div>
+    <div class="pill">CONTROL CENTER</div>
+  </div>
+  <h1>System overview</h1>
+  <p class="lead">A lightweight companion dashboard for checking LMAI's cloud backend and opening its service consoles.</p>
+
+  <section class="card">
+    <div class="cardhead"><div class="label">Cloud backend · Render</div><div id="status" class="state">CHECK THE LIVE HEALTH ENDPOINT</div></div>
+    <div class="endpoint">https://lmai-backend.onrender.com/health</div>
+    <div class="actions">
+      <a class="btn primary" href="https://lmai-backend.onrender.com/health" target="_blank" rel="noopener">Open live health check ↗</a>
+      <button class="btn" onclick="document.getElementById('healthframe').src='https://lmai-backend.onrender.com/health?refresh='+Date.now();document.getElementById('status').textContent='HEALTH RESPONSE REFRESHED';">Refresh response</button>
+    </div>
+    <p class="note">The response below is loaded directly from the backend. A successful JSON response confirms the health route is answering; it does not by itself test chat, authentication, or voice generation.</p>
+    <iframe id="healthframe" title="LMAI live health response" src="https://lmai-backend.onrender.com/health"></iframe>
+  </section>
+
+  <section class="card">
+    <div class="cardhead"><div class="label">Service consoles</div><div class="state">QUICK ACCESS</div></div>
+    <div class="grid">
+      <a class="tile" href="https://dashboard.render.com/" target="_blank" rel="noopener"><b>Render</b><small>Deployments, server logs, environment settings</small></a>
+      <a class="tile" href="https://github.com/" target="_blank" rel="noopener"><b>GitHub</b><small>Backend repository and code changes</small></a>
+      <a class="tile" href="https://platform.openai.com/usage" target="_blank" rel="noopener"><b>OpenAI usage</b><small>API usage and cost monitoring</small></a>
+      <a class="tile" href="https://elevenlabs.io/app" target="_blank" rel="noopener"><b>ElevenLabs</b><small>Voice account and usage</small></a>
+      <a class="tile" href="https://appstoreconnect.apple.com/" target="_blank" rel="noopener"><b>App Store Connect</b><small>Builds, TestFlight and releases</small></a>
+      <a class="tile" href="https://developer.apple.com/" target="_blank" rel="noopener"><b>Apple Developer</b><small>Certificates, documentation and resources</small></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="cardhead"><div class="label">Operational checks</div><div class="state">MANUAL VERIFICATION</div></div>
+    <div class="grid">
+      <div class="tile"><b><span class="dot"></span>OpenAI chat</b><small>Verify by sending a test message in LMAI.</small></div>
+      <div class="tile"><b><span class="dot"></span>Premium voice</b><small>Verify by requesting a spoken response in LMAI.</small></div>
+      <div class="tile"><b><span class="dot"></span>Authentication</b><small>Verify by making an authenticated request from the app.</small></div>
+      <div class="tile"><b><span class="dot"></span>Cellular access</b><small>Verify with iPhone Wi-Fi off and cellular data on.</small></div>
+    </div>
+    <p class="note" style="margin-bottom:0">Provider status and API spend are not read automatically here. This page never asks for, stores, or exposes API keys or access tokens.</p>
+  </section>
+  <div class="foot">LMAI · INTELLIGENCE. YOUR WAY. · STATUS COMPANION</div>
+</main>
+</body>
+</html>
